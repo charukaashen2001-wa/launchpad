@@ -127,3 +127,4 @@ Service icons are chosen from a fixed set (`assets/js/icons.js`) rather than
 accepting arbitrary SVG/HTML from the dashboard — this keeps a compromised or
 careless admin session from being able to inject scripts into the public
 site via the services table.
+# launchpad
