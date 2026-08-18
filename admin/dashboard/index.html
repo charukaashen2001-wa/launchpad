@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — The Launchpad Admin</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+
+<!-- Shown until the auth check resolves, then swapped for #dashRoot -->
+<div class="auth-gate" id="authGate">
+  <span class="spinner" style="width:22px;height:22px;border-width:3px;"></span>
+  <span>Checking your session…</span>
+</div>
+
+<div class="dash" id="dashRoot" style="display:none;">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <a href="../../" class="logo">
+        <svg class="logo-mark" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 14h5v8l8-12h-5V2z"/></svg>
+        The Launchpad
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" data-panel="overview" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h8V3H3v10zM13 21h8V11h-8v10zM13 3v6h8V3h-8zM3 21h8v-6H3v6z"/></svg>
+        Overview
+      </a>
+      <a href="#portfolio" data-panel="portfolio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v4H4zM4 12h10v8H4zM17 12h3v8h-3z"/></svg>
+        Portfolio
+      </a>
+      <a href="#services" data-panel="services">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/></svg>
+        Services
+      </a>
+      <a href="#testimonials" data-panel="testimonials">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 01-8.9 8.4 8.5 8.5 0 01-4-1L3 20l1.1-5A8.4 8.4 0 0112.5 3a8.4 8.4 0 018.5 8.5z"/></svg>
+        Testimonials
+      </a>
+      <a href="#enquiries" data-panel="enquiries">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM4 8l8 6 8-6"/></svg>
+        Enquiries
+        <span class="nav-badge" id="enquiryBadge" style="display:none;">0</span>
+      </a>
+      <a href="#settings" data-panel="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09c0 .68.39 1.29 1 1.51.63.26 1.36.12 1.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06c-.45.46-.59 1.19-.33 1.82.22.61.83 1 1.51 1H21a2 2 0 010 4h-.09c-.68 0-1.29.39-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="admin-chip">
+        <div class="avatar-dot" id="adminInitial">A</div>
+        <div class="who">
+          <strong id="adminEmail">—</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="signOutBtn" style="width:100%;">Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <h1 id="topbarTitle">Overview</h1>
+      <a href="../../" target="_blank" class="btn btn-secondary btn-sm">View site</a>
+    </div>
+
+    <div class="content">
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="panel active" data-panel-content="overview">
+        <div class="stat-cards">
+          <div class="stat-card accent"><div class="n" id="statProjects">–</div><div class="l">Portfolio projects</div></div>
+          <div class="stat-card"><div class="n" id="statServices">–</div><div class="l">Services</div></div>
+          <div class="stat-card"><div class="n" id="statTestimonials">–</div><div class="l">Testimonials</div></div>
+          <div class="stat-card accent"><div class="n" id="statEnquiries">–</div><div class="l">Unread enquiries</div></div>
+        </div>
+        <div class="panel-head"><div><h2>Recent enquiries</h2><p>The latest messages from your contact form.</p></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Message</th><th>Received</th></tr></thead>
+            <tbody id="overviewEnquiriesBody">
+              <tr class="loading-row"><td colspan="4">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== PORTFOLIO ===== -->
+      <section class="panel" data-panel-content="portfolio">
+        <div class="panel-head">
+          <div><h2>Portfolio projects</h2><p>Shown on the public site's "Recently launched" section.</p></div>
+          <button class="btn btn-primary btn-sm" id="addProjectBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            Add project
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Project</th><th>Category</th><th>Status</th><th></th></tr></thead>
+            <tbody id="projectsBody"><tr class="loading-row"><td colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== SERVICES ===== -->
+      <section class="panel" data-panel-content="services">
+        <div class="panel-head">
+          <div><h2>Services</h2><p>Shown on the public site's "Everything it takes to go live" section.</p></div>
+          <button class="btn btn-primary btn-sm" id="addServiceBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            Add service
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Service</th><th>Icon</th><th>Status</th><th></th></tr></thead>
+            <tbody id="servicesBody"><tr class="loading-row"><td colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== TESTIMONIALS ===== -->
+      <section class="panel" data-panel-content="testimonials">
+        <div class="panel-head">
+          <div><h2>Testimonials</h2><p>Shown on the public site's "What founders say" section.</p></div>
+          <button class="btn btn-primary btn-sm" id="addTestimonialBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            Add testimonial
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Customer</th><th>Quote</th><th>Status</th><th></th></tr></thead>
+            <tbody id="testimonialsBody"><tr class="loading-row"><td colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== ENQUIRIES ===== -->
+      <section class="panel" data-panel-content="enquiries">
+        <div class="panel-head">
+          <div><h2>Contact enquiries</h2><p>Submissions from the public contact form.</p></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Contact</th><th>Message</th><th>Received</th><th></th></tr></thead>
+            <tbody id="enquiriesBody"><tr class="loading-row"><td colspan="5">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section class="panel" data-panel-content="settings">
+        <div class="panel-head"><div><h2>Website settings</h2><p>General contact details used across the public site.</p></div></div>
+        <form class="settings-form" id="settingsForm">
+          <div class="field"><label for="set-contact_email">Contact email</label><input type="email" id="set-contact_email" name="contact_email"></div>
+          <div class="field"><label for="set-contact_phone">Contact phone</label><input type="text" id="set-contact_phone" name="contact_phone"></div>
+          <div class="field"><label for="set-social_twitter">Twitter / X URL</label><input type="text" id="set-social_twitter" name="social_twitter"></div>
+          <div class="field"><label for="set-social_linkedin">LinkedIn URL</label><input type="text" id="set-social_linkedin" name="social_linkedin"></div>
+          <div class="form-msg" id="settingsMsg"></div>
+          <button type="submit" class="btn btn-primary" id="settingsSaveBtn">Save settings</button>
+        </form>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== shared modal ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/supabase-client.js"></script>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/admin-auth.js"></script>
+<script src="../../assets/js/admin-dashboard.js"></script>
+</body>
+</html>

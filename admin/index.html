@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login — The Launchpad</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-orb login-orb-1"></div>
+  <div class="login-orb login-orb-2"></div>
+
+  <div class="login-card">
+    <a href="../" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 14h5v8l8-12h-5V2z"/></svg>
+      The Launchpad
+    </a>
+    <p class="login-sub">Admin sign in</p>
+
+    <div class="form-msg" id="formMsg"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">
+        <span id="loginBtnLabel">Sign in</span>
+      </button>
+    </form>
+
+    <p class="login-foot">Access is limited to authorized administrators.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/admin-auth.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var msgEl = document.getElementById("formMsg");
+  var form = document.getElementById("loginForm");
+  var btn = document.getElementById("loginBtn");
+  var btnLabel = document.getElementById("loginBtnLabel");
+
+  function setMsg(text, kind) {
+    msgEl.textContent = text;
+    msgEl.className = "form-msg" + (kind ? " " + kind : "");
+  }
+
+  // If a "?error=" param was passed in from the dashboard guard, surface it.
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("error") === "not_admin") {
+    setMsg("That account isn't authorized for admin access.", "error");
+  } else if (params.get("error") === "config") {
+    setMsg("Couldn't verify your session. Please try signing in again.", "error");
+  }
+
+  if (window.LaunchpadSupabase && window.LaunchpadSupabase.isConfigured) {
+    window.LaunchpadAdminAuth.redirectIfAuthenticated("dashboard/");
+  } else {
+    setMsg(
+      "Supabase isn't configured yet — edit assets/js/config.js with your project URL and anon key.",
+      "error"
+    );
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    setMsg("", "");
+
+    var email = form.email.value.trim();
+    var password = form.password.value;
+
+    if (!email || !password) {
+      setMsg("Enter your email and password.", "error");
+      return;
+    }
+
+    var sb = window.LaunchpadSupabase;
+    if (!sb || !sb.isConfigured) {
+      setMsg("Supabase isn't configured yet.", "error");
+      return;
+    }
+
+    setLoading(true);
+
+    sb.client.auth
+      .signInWithPassword({ email: email, password: password })
+      .then(function (res) {
+        if (res.error) {
+          setLoading(false);
+          setMsg(res.error.message || "Sign in failed.", "error");
+          return;
+        }
+        // Verify authorization (admin_users allowlist), not just authentication.
+        return window.LaunchpadAdminAuth.getAuthState().then(function (state) {
+          if (!state.isAdmin) {
+            setLoading(false);
+            return sb.client.auth.signOut().then(function () {
+              setMsg("That account isn't authorized for admin access.", "error");
+            });
+          }
+          window.location.href = "dashboard/";
+        });
+      })
+      .catch(function (err) {
+        setLoading(false);
+        setMsg(err.message || "Something went wrong. Please try again.", "error");
+      });
+  });
+
+  function setLoading(isLoading) {
+    btn.disabled = isLoading;
+    btnLabel.innerHTML = isLoading ? '<span class="spinner"></span> Signing in…' : "Sign in";
+  }
+})();
+</script>
+</body>
+</html>
